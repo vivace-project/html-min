@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head><title>SSR</title></head>
+<body>
+<div id="react-root"><h1>Hallo <!-- -->Max</h1><span>v<!-- -->19.3</span><!--$--><main><p>Ganzer Seiteninhalt</p></main><!--/$--><!--$?--><template id="B:0"></template><p>Lade…</p><!--/$--></div>
+<div id="vue-app"><!--[--><p>Eintrag 1</p><p>Eintrag 2</p><!--]--><!----><!--teleport start--><!--teleport end--><div class="x"><!--[--><span>a</span><!--]--></div></div>
+<div wire:id="abc" wire:snapshot="{&quot;data&quot;:{&quot;title&quot;:&quot;Video  Titel&quot;},&quot;memo&quot;:{&quot;id&quot;:&quot;abc&quot;},&quot;checksum&quot;:&quot;123&quot;}">
+    <!--[if BLOCK]><![endif]--> <p>Video  Titel</p> <!--[if ENDBLOCK]><![endif]-->
+    <!-- Livewire Component wire-end:abc -->
+</div>
+<div data-bind="foreach: items">
+    <!-- ko if: visible --><span data-bind="text: name"></span><!-- /ko -->
+</div>
+</body>
+</html>

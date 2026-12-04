@@ -1,0 +1,43 @@
+# Tests on the oldest PHP with the lowest dependencies (Symfony 7.4) and on current
+# PHP with the highest (Symfony 8), as in vivace-project/core, plus composer
+# validation, the coding standard including file headers, PHPStan and the check of
+# the workflows, all from the reusable workflows of vivace-project/.github.
+#
+# The semantic and fuzz tests need the HTML5 parser of PHP 8.4 (Dom\HTMLDocument)
+# and skip themselves on PHP 8.2. The real-world pages and the benchmark depend on
+# external servers and run in pages.yml.
+
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - '[0-9]+.[0-9]+'
+  pull_request:
+  schedule:
+    - cron: '37 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # PHPStan checks src/, tests/ and bin/ at level max, then src/ against PHP 8.2, the
+  # lowest version composer.json allows.
+  php:
+    name: PHP
+    uses: vivace-project/.github/.github/workflows/php.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0
+    with:
+      php-lowest: '8.2'
+      phpstan: |
+        vendor/bin/phpstan analyse --no-progress --memory-limit=1G
+        vendor/bin/phpstan analyse --no-progress --memory-limit=1G --configuration phpstan-php82.neon.dist
+
+  workflows:
+    name: Workflows
+    uses: vivace-project/.github/.github/workflows/workflows.yml@b8d73a290db26ef397de7fe967c04c78ae965bb4 # v1.0.0

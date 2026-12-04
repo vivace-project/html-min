@@ -1,0 +1,10 @@
+# Files excluded from the Composer package: development tooling, tests and the
+# repository files. README.md and LICENSE ship with the package.
+
+/.* export-ignore
+/bin export-ignore
+/tests export-ignore
+/CONTRIBUTING.md export-ignore
+/phpstan.neon.dist export-ignore
+/phpstan-php82.neon.dist export-ignore
+/phpunit.xml.dist export-ignore

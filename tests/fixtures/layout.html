@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>
+            Produkte  –  Beispiel AG
+        </title>
+        <link rel="stylesheet" type="text/css" href="/build/app.css">
+        <link rel="icon" type="image/png" href="/favicon.png">
+        <style type="text/css">
+            /* Layout */
+            .card  > .title { margin: 1px/**/2px; font-family: "Helvetica  Neue", sans-serif; }
+            .card::after { content: "  zwei  Leerzeichen  "; background: url( "/img/a b.png" ); }
+            /*! Lizenz: bleibt erhalten */
+        </style>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                "name": "Beispiel  AG"
+            }
+        </script>
+        <script type="text/javascript">
+            // Konfiguration (interner Hinweis)
+            window.config = {
+                base: '/app',   /* Basis-URL */
+                pattern: /\/\*[^*]*\*\//g,
+                ratio: 10 / 2 / 5,
+                tpl: `
+                    <li class="item">
+                        ${ items.map(i => `<b>${i}</b>`).join('') }
+                    </li>`,
+            };
+        </script>
+    </head>
+    <body class="
+        page
+        page--products
+    ">
+        <!-- Header (wird aus header.html.twig eingebunden) -->
+        <header>
+            <nav>
+                <ul>
+                    <li><a href="/"> Start </a></li>
+                    <li><a href="/produkte" class="active">Produkte</a></li>
+                    <li><a href="/kontakt">Kontakt</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <article>
+                <h1>  Unsere   <em>neuen</em>  Produkte  </h1>
+                <p>
+                    Das ist <b>fett</b> <i>kursiv</i> und <a href="/x">ein Link</a>.
+                    Preis: CHF 1’234.50 – Bevölkerung: 8 900 000.
+                    <br>
+                    Zweite Zeile mit <code>code  mit  Leerzeichen</code>.
+                </p>
+                <p><img src="/a.png" alt=""> <img src="/b.png" alt="Bild B"></p>
+                <pre>
+function hallo() {
+    return 'Welt';   // Einrückung bleibt
+}
+</pre>
+                <details open="open">
+                    <summary> Mehr </summary>
+                    <p>Versteckter Inhalt</p>
+                </details>
+            </article>
+
+            <form action="/suche" method="get">
+                <label><input type="checkbox" name="neu" checked="checked"> Nur neue</label>
+                <input type="hidden" name="token" value="a  b
+c">
+                <select name="sort">
+                    <option value="preis" selected="selected">Preis</option>
+                    <option value="name">Name</option>
+                </select>
+                <textarea name="notiz">
+    Eingerückter  Text
+        bleibt   so
+</textarea>
+                <button type="submit" disabled="">  Suchen  </button>
+            </form>
+
+            <table class="">
+                <thead>
+                    <tr><th> Artikel </th><th>Preis</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td> A </td><td>10.–</td></tr>
+                    <tr><td>B</td><td>20.–</td></tr>
+                </tbody>
+            </table>
+
+            <div x-data="{
+                    open: false, // Zustand
+                    toggle() {
+                        this.open = !this.open
+                    }
+                }" @click.outside="open = false" style="color:  red;
+                    margin: 0">
+                <button @click="toggle()">Menü</button>
+                <product-card sku="A-1" disabled="false">  Karte  </product-card>
+            </div>
+
+            <svg width="24" height="24" viewBox="0 0 24 24">
+                <metadata/>
+                <circle cx="12" cy="12" r="10"/>
+                <text x="2" y="20"> Icon  Text </text>
+            </svg>
+
+            <template id="row">
+                <tr>
+                    <td> Vorlage </td>
+                </tr>
+            </template>
+        </main>
+
+        <footer>
+            <p>© 2026 Beispiel AG</p>
+            <!--[if lt IE 9]><p class="browser">Bitte Browser aktualisieren.</p><![endif]-->
+        </footer>
+        <noscript><img src="/pixel.gif" alt=""></noscript>
+        <script type="module" src="/build/app.js"></script>
+    </body>
+</html>

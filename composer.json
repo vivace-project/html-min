@@ -1,0 +1,87 @@
+{
+    "name": "vivace-project/html-min",
+    "description": "HtmlMin: safe HTML minification for PHP",
+    "license": "MIT",
+    "type": "library",
+    "keywords": [
+        "html",
+        "minify",
+        "minifier",
+        "whitespace",
+        "symfony",
+        "twig",
+        "vivace"
+    ],
+    "authors": [
+        {
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/html-min/graphs/contributors"
+        }
+    ],
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/html-min/issues",
+        "source": "https://github.com/vivace-project/html-min",
+        "security": "https://github.com/vivace-project/html-min/security/policy"
+    },
+    "require": {
+        "php": "^8.2"
+    },
+    "require-dev": {
+        "abordage/html-min": "^1.0",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^11.5 || ^12.0",
+        "symfony/http-kernel": "^7.4 || ^8.0",
+        "twig/twig": "^3.0",
+        "voku/html-min": "^5.0"
+    },
+    "suggest": {
+        "symfony/http-kernel": "To minify responses with Vivace\\HtmlMin\\Bridge\\Symfony\\HtmlMinifyListener",
+        "twig/twig": "To use the html_min filter from Vivace\\HtmlMin\\Bridge\\Twig\\HtmlMinExtension"
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true,
+    "autoload": {
+        "psr-4": {
+            "Vivace\\HtmlMin\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Vivace\\HtmlMin\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "scripts": {
+        "benchmark": "vendor/bin/phpunit --group benchmark --colors=always",
+        "pages:fetch": "@php bin/fetch-pages.php",
+        "phpcsf": "php-cs-fixer fix --diff",
+        "test:all": [
+            "@test:phpcsf",
+            "@test:phpstan",
+            "@test:phpunit"
+        ],
+        "test:phpcsf": "php-cs-fixer fix --dry-run --diff",
+        "test:phpstan": [
+            "vendor/bin/phpstan analyse",
+            "vendor/bin/phpstan analyse --configuration phpstan-php82.neon.dist"
+        ],
+        "test:phpunit": "vendor/bin/phpunit --colors=always"
+    },
+    "scripts-descriptions": {
+        "benchmark": "Compare speed, size and correctness with voku/html-min and abordage/html-min",
+        "pages:fetch": "Download the real-world pages used by the semantic tests into tests/pages/",
+        "phpcsf": "Run PHP-CS-Fixer fix (installed globally or as PHAR)",
+        "test:all": "Run all code analysis and tests",
+        "test:phpcsf": "Run PHP-CS-Fixer test (installed globally or as PHAR)",
+        "test:phpstan": "Run PHPStan (level max, and src/ against PHP 8.2)",
+        "test:phpunit": "Run PHPUnit"
+    }
+}
