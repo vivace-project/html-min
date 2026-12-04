@@ -1,0 +1,14 @@
+# A library commits no lock file: users resolve the dependencies in their application.
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.php-cs-fixer.cache
+
+# Local overrides of the .dist configurations.
+/.php-cs-fixer.php
+/phpstan.neon
+/phpunit.xml
+
+# The real-world pages (composer pages:fetch) and the benchmark report.
+/tests/pages/*.html
+/build/

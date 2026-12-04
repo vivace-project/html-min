@@ -1,0 +1,6 @@
+# src/ against the lowest PHP version composer.json allows (the tests need PHP 8.4 for Dom\HTMLDocument).
+parameters:
+    level: max
+    phpVersion: 80200
+    paths:
+        - src
