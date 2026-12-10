@@ -38,6 +38,17 @@ composer benchmark       # comparison with voku/html-min and abordage/html-min, 
 
 The real-world pages change all the time and depend on external servers, so CI runs them and the benchmark weekly and on demand (`.github/workflows/pages.yml`), not on pull requests.
 
+## Trying a change in an application
+
+To try a change in an application before it is released, link your checkout into the application with the [Vivace CLI](https://docs.vivace-project.org/cli/). The CLI expects the checkout in a directory named `html-min` of your workspace, next to the other Vivace repositories you work on:
+
+```bash
+vivace dev:link html-min --workspace=~/Projects/vivace
+vivace dev:unlink
+```
+
+The application then uses your checkout in place of the release, without a change to its `composer.json` or `composer.lock`, and `dev:unlink` switches back. [The development mode](https://docs.vivace-project.org/cli/stable/development-mode.html) explains the details.
+
 ## File headers
 
 New PHP files start with:
